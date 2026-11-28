@@ -8,7 +8,7 @@ import { SITE, SOCIAL } from '../consts';
      when deciding which single URL represents an entity. -->
 <BaseLayout
   title="About"
-  description="Yudha Bhakti Nugraha — engineer in Jakarta, Indonesia. Embedded systems, cloud platforms, applied AI, and the seam between them."
+  description="Yudha Bhakti Nugraha — engineer in Jakarta, Indonesia. He builds the harness around coding agents — roles, permissions, context and cost — with instincts learned on embedded systems."
   profile
   works
   breadcrumbs={[{ name: 'Home', item: SITE.url }, { name: 'About' }]}
@@ -20,72 +20,64 @@ import { SITE, SOCIAL } from '../consts';
   <section>
     <div class="prose">
       <p>
-        I&rsquo;m Yudha Bhakti Nugraha &mdash; most people just call me Yudha &mdash; an
-        engineer in Jakarta. I build and lead teams that deliver
-        enterprise platforms &mdash; the systems finance, operations, and compliance
-        functions actually run on &mdash; and I came to that from an unusual direction.
+        I am Yudha Bhakti Nugraha &mdash; most people just call me Yudha &mdash; an engineer
+        in Jakarta. What I build now is the layer around coding agents. The model matters less
+        than people expect. An agent is useful only when something decides what it may touch,
+        how much it may think, what it must hand back and what the run cost, and that
+        something is the work.
       </p>
 
       <p>
-        My degree at Universitas Gadjah Mada was Computer Science <em>and</em> Electronics.
-        That joint background is why hardware and edge computing keep reappearing in my
-        work: a university nanosatellite, a radiation portal monitor for the national
-        nuclear energy agency, a humanoid robot that placed third nationally, and later
-        vehicle classification models running on Jetson devices at toll gates.
+        My own version runs the <code>pi</code> coding agent against any target tree as three
+        bounded roles &mdash; plan, build and review &mdash; on <code>deepseek-v4.1-flash</code>,
+        each at the reasoning effort the role deserves. A role gets a token slice of the
+        machine&rsquo;s configuration, not all of it. The guards fail closed. A ledger records
+        what every run actually cost, because whether an agent was worth running is a number,
+        not a feeling.
+      </p>
+
+      <h2>Where the instinct came from</h2>
+
+      <p>
+        I started in embedded systems. I wrote flight software for a university nanosatellite,
+        where there is no patch window: whatever is in the flash is what runs. Later I worked
+        on vehicle classification on NVIDIA Jetson devices at 60 toll gates, with LiDAR fused
+        in, where a wrong answer has a queue of cars behind it. On systems like these a failure
+        is physical, and the design question is never whether something will go wrong &mdash;
+        it is what the system does when it does and nobody is watching. That is the whole job
+        of a harness. An agent with write access to a repository is one more machine somewhere
+        inconvenient, confidently doing what it was last told.
+      </p>
+
+      <h2>The day job, and what I build alone</h2>
+
+      <p>
+        I am an IT Application Specialist at Godrej Consumer Products. The work is an internal
+        platform: an app template, a design system, and an agent kit that other applications
+        are built from. The harnesses are mine, written fresh outside it.
       </p>
 
       <p>
-        Since then the work has moved up the stack &mdash; industrial IoT at a Telkom
-        venture, then toll infrastructure, then agribusiness, where I led a product team
-        across enterprise integration, platform engineering, and applied AI. The
-        technologies changed. The instinct did not: assume the network is bad, assume the
-        input is malformed, and find out whether anyone actually uses the thing.
-      </p>
-
-      <h2>What I&rsquo;m interested in</h2>
-
-      <p>
-        Four areas, roughly. <strong>Cloud architecture</strong> &mdash; designing and migrating
-        systems across AWS, Azure, and GCP, with the infrastructure described in code rather
-        than in a runbook. <strong>Enterprise integration</strong> &mdash; connecting ERP,
-        HRIS, and banking systems through API middleware, and the stakeholder work that makes
-        those programs land. <strong>Applied AI</strong> &mdash; computer vision for
-        industrial inspection, and retrieval systems that answer questions spanning both
-        structured records and unstructured documents. <strong>Platform engineering</strong>
-        &mdash; CI/CD, source control at organisational scale, identity, and observability.
+        Outside work I am building <a href="/projects">bykami</a> in Banyuwangi, East Java: a
+        self-service photo studio, on-location photo and video, and F&amp;B under one brand. The
+        booth takes the payment, runs the session, fires the camera, prints the sheet and hands
+        the photographs back over a QR code. I own every decision there, the unglamorous ones
+        included, and it keeps the agent work honest &mdash; no prompt has ever put paper in a
+        printer.
       </p>
 
       <p>
-        A little of that is public. An open vehicle object-detection dataset I published was
-        later selected into
-        <a href="https://universe.roboflow.com/roboflow-100/vehicles-q0x2v">RF100</a>, an
-        Intel-sponsored benchmark for how well detection models hold up outside the domain
-        they were trained on.
+        The rest is small and built for one person. <code>opencode-harness</code> versions my
+        OpenCode setup, so the guardrails and role agents can be diffed and reverted instead of
+        edited in place. <code>vitals</code> answers one question a day: how much I can eat,
+        given what I burned and how recovered I am. <code>split-strength</code> is seven guided
+        bodyweight sessions for marathon runners, with no accounts and no server. And I
+        <a href="/writing">write</a> about systems, decisions and mistakes.
       </p>
 
       <p>
-        Outside of work I&rsquo;m building <a href="/projects">bykami</a>, a platform for a
-        small multi-vertical business in Banyuwangi. It is the first thing in years where I
-        own every architectural decision, and it has been a useful mirror.
-      </p>
-
-      <p>
-        I also mentor. I spent 170 hours on Samsung Innovation Campus working with people
-        entering the field, and I&rsquo;d do it again &mdash; teaching someone to debug their
-        own reasoning is a much better use of an afternoon than debugging it for them.
-      </p>
-
-      <h2>Working with me</h2>
-
-      <p>
-        I value disciplined execution, clear writing, and technology that removes work rather
-        than adding it. I&rsquo;d rather ship the boring version and learn from it than
-        design the interesting one in a document.
-      </p>
-
-      <p>
-        Reach me at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. I read everything, and
-        I reply to most things.
+        What I am trying to get good at is the boundary itself: giving an agent exactly enough
+        room to be useful, and no more. I do not have that right yet.
       </p>
     </div>
 

@@ -23,6 +23,7 @@ const path = Astro.url.pathname.replace(/(?<=.)\/$/, '');
 
     <script is:inline>
       {
+        document.documentElement.classList.add('js');
         const pinned = localStorage.getItem('color-scheme');
         if (pinned === 'light' || pinned === 'dark') {
           document.querySelector('meta[name="color-scheme"]').content = pinned;
@@ -138,5 +139,9 @@ const path = Astro.url.pathname.replace(/(?<=.)\/$/, '');
         });
       }
     </script>
+
+    <script is:inline>
+{const e=document.querySelector("[data-quote]");if(e){const o=e.closest(".s-colophon"),t=()=>{e.setAttribute("data-in",""),o?.setAttribute("data-in","")};if(!("IntersectionObserver"in window))t();else{const s=new IntersectionObserver(n=>{n.some(i=>i.isIntersecting)&&(t(),s.disconnect())},{threshold:.45});s.observe(e)}}}
+</script>
   </body>
 </html>

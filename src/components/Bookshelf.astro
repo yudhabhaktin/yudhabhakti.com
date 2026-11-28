@@ -1,0 +1,49 @@
+---
+/**
+ * The shelf. Ten spines, drawn from the data rather than generated at build
+ * time, and one typographic cover that opens above the row.
+ *
+ * The ul is the shelf and every book is a button in an li. The button's name
+ * is the whole entry — "Title, by Author, Year" — while the visible spine
+ * carries the title vertically. The cover is a real element, hidden with
+ * visibility rather than `title`, so it can be read once it opens.
+ */
+import { books } from '../data/books';
+---
+
+<div class="s-shelf-scroll">
+  <ul class="s-shelf" data-shelf aria-label="Books">
+    {
+      books.map((book, i) => (
+        <li
+          class="s-shelf__item"
+          style={`--bw:${book.width}px;--bh:${book.height}px;--tilt:${book.tilt}deg;--spine:${book.colour}`}
+        >
+          <button
+            class="s-spine"
+            type="button"
+            data-book
+            aria-expanded="false"
+            aria-controls={`book-cover-${i}`}
+            aria-label={`${book.title}, by ${book.author}, ${book.year}`}
+          >
+            <span class="s-spine__title" aria-hidden="true">{book.short}</span>
+          </button>
+
+          <div class="s-cover" id={`book-cover-${i}`} data-cover>
+            <p class="s-cover__title">{book.title}</p>
+            <p class="s-cover__meta">
+              <span>{book.author}</span>
+              <span>{book.year}</span>
+            </p>
+            <p class="s-cover__note">{book.note}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<script is:inline>
+{const s=document.querySelector('[data-shelf]');if(s){const a=[...s.children],b=l=>l.querySelector('[data-book]'),c=l=>{if(!l.hasAttribute('data-open'))return;l.removeAttribute('data-open');b(l).setAttribute('aria-expanded','false')},o=l=>{if(l.hasAttribute('data-open'))return;a.forEach(x=>x!==l&&c(x));l.setAttribute('data-open','');b(l).setAttribute('aria-expanded','true');k=Date.now()};let p='mouse',k=0;s.addEventListener('pointerdown',e=>p=e.pointerType);s.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const l=e.target.closest('li');l&&o(l)});s.addEventListener('pointerout',e=>{if(e.pointerType!=='mouse')return;const l=e.target.closest('li');l&&!l.contains(e.relatedTarget)&&!l.contains(document.activeElement)&&c(l)});s.addEventListener('focusin',e=>{const l=e.target.closest('li');l&&o(l)});s.addEventListener('focusout',e=>{const l=e.target.closest('li');l&&e.relatedTarget&&!l.contains(e.relatedTarget)&&!s.contains(e.relatedTarget)&&c(l)});s.addEventListener('click',e=>{const n=e.target.closest('[data-book]');if(!n||p==='mouse'&&e.detail>0)return;const l=n.closest('li');l.hasAttribute('data-open')&&Date.now()-k>400?c(l):o(l)});document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const l=s.querySelector('li[data-open]');l&&(c(l),e.preventDefault())})}}
+</script>

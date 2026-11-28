@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import ShellLayout from '../layouts/ShellLayout.astro';
 import ContactStrip from '../components/ContactStrip.astro';
+import Bookshelf from '../components/Bookshelf.astro';
 import DotGlobe from '../components/DotGlobe.astro';
 import { SITE } from '../consts';
 
@@ -20,44 +21,44 @@ const projects = [
   {
     year: '2025—',
     name: 'bykami',
-    desc: 'A local platform in Banyuwangi — self-service photo studio, on-location work and F&B under one brand. Go monolith on one box, with a kiosk agent that keeps working when the network does not.',
+    desc: 'A photo studio, on-location work and F&B in Banyuwangi — a booth that takes the payment and hands the photographs back over a QR code.',
+    href: '/projects',
+  },
+  {
+    year: '2026',
+    name: 'pi-harness',
+    desc: 'A coding agent run as three bounded roles — plan, build, review — with guards that fail closed and a ledger of what each run cost.',
+    href: '/projects',
+  },
+  {
+    year: '2026',
+    name: 'opencode-harness',
+    desc: 'My OpenCode guardrails, role agents and habits, kept where they can be reviewed, diffed and reverted.',
     href: '/projects',
   },
   {
     year: '2023',
     name: 'RF100 — vehicles dataset',
-    desc: 'An open vehicle detection dataset, selected into the Roboflow 100 benchmark. Published CC BY 4.0.',
+    desc: 'An open vehicle detection dataset, selected into the Roboflow 100 benchmark.',
     href: '/projects',
   },
   {
     year: '2018',
     name: 'Radiation portal monitor',
-    desc: 'Embedded detection system for BATAN, the national nuclear energy agency. The Merah Putih system.',
+    desc: 'Embedded detection for BATAN, the national nuclear energy agency — the Merah Putih system.',
     href: '/projects',
   },
   {
     year: '2017',
     name: 'UGMSat-1 nanosatellite',
-    desc: 'Flight software and payload electronics for a university research satellite. Software with no patch window.',
-    href: '/projects',
-  },
-  {
-    year: '2017',
-    name: 'Humanoid robot dance',
-    desc: 'Third place and best design at Kontes Robot Indonesia, with a robot that falls over mid-routine.',
-    href: '/projects',
-  },
-  {
-    year: '2015',
-    name: 'KOMURINDO antenna tracker',
-    desc: 'First place, rocket payload division — a Yagi on a pan-tilt rig pointing itself at a ballistic payload.',
+    desc: 'Flight software for a university satellite, where whatever is in the flash is what runs.',
     href: '/projects',
   },
 ];
 
 const stack = [
   { label: 'Language', items: 'TypeScript, Go, Python, C/C++, SQL' },
-  { label: 'Cloud', items: 'AWS, GCP, Azure, Terraform, Ansible, landing zones' },
+  { n: '02', label: 'Cloud', items: 'AWS, GCP, Azure, Terraform, Ansible' },
   { label: 'Platform', items: 'GitHub Enterprise, Actions, Docker, Linux, ELK, Grafana' },
   { label: 'Applied AI', items: 'Computer vision, RAG, TensorFlow, PyTorch, TensorRT, Jetson' },
 ];
@@ -71,11 +72,17 @@ const rail = [
   { id: 'stack', label: 'Stack' },
   { id: 'numbers', label: 'Numbers' },
   { id: 'elsewhere', label: 'Elsewhere' },
+  { id: 'activity', label: 'Activity' },
+  { id: 'reading', label: 'Reading' },
 ];
 ---
 
 <ShellLayout rail={rail}>
   <div class="s-frame">
+    <div class="s-progress" aria-hidden="true">
+      <span class="s-progress__bar" data-progress-bar></span>
+    </div>
+
     <header class="s-top">
       <a class="s-brand" href="/"><span aria-hidden="true"></span>yudha bhakti</a>
 
@@ -103,13 +110,14 @@ const rail = [
       <h1 class="s-name">Yudha Bhakti <em>Nugraha</em></h1>
 
       <p class="s-role">
-        I build systems that reach into the physical world — and the cloud platforms behind them.
+        I build the harness around coding agents — what they may touch, how hard they think,
+        what they hand back, and what each run cost.
       </p>
 
       <p class="s-lede">
-        Satellites, toll gates, factory floors. These days I lead engineering teams on
-        <strong>enterprise integration, platform work and applied AI</strong>, but I started in
-        embedded systems, and it still shows in how I build.
+        The model is the least interesting part of an agent. What makes it useful is the layer
+        that bounds it &mdash; and I learned to build bounds on hardware, where a failure is
+        physical and nobody is coming to patch it.
       </p>
     </section>
 
@@ -128,19 +136,20 @@ const rail = [
 
       <div class="s-prose">
         <p>
-          Commercial IT at <strong>Godrej Consumer Products</strong> in Jakarta — application
-          delivery and integration for the Indonesia business, mostly at the seam where SAP meets
-          everything that is not SAP.
+          By day I am an IT Application Specialist at <strong>Godrej Consumer Products</strong> in
+          Jakarta, working on an internal platform: an app template, a design system, and an
+          agent kit that other applications are built from.
         </p>
         <p>
-          The thread I am pulling hardest is <strong>cloud architecture</strong>: landing zones,
-          account and network segmentation, workloads moved off on-premise hardware and into
-          something a security review can survive.
+          In the open I am building the <strong>harness layer</strong> for myself. One harness
+          runs a coding agent as three bounded roles &mdash; plan, build, review &mdash; and
+          keeps a ledger of what every run cost. The other keeps my agent setup in version
+          control, so a changed guardrail is a diff I can review and revert.
         </p>
         <p>
-          Outside of work that is <a href="/projects">bykami</a>, a multi-vertical business in
-          Banyuwangi with a self-service photo booth attached to it. The first thing in years
-          where I own every decision end to end.
+          The counterweight is <a href="/projects">bykami</a>, a photo studio and F&amp;B business
+          in Banyuwangi. Nothing there is abstract. A customer is standing at the booth having
+          paid, and every decision behind it, the unglamorous ones included, is mine.
         </p>
       </div>
     </section>
@@ -149,7 +158,7 @@ const rail = [
       <div class="s-head">
         <span class="s-head__num">02</span>
         <h2 class="s-head__label">Selected work</h2>
-        <span class="s-head__meta">{projects.length} of 7</span>
+        <span class="s-head__meta">{projects.length} of 9</span>
       </div>
 
       <ul class="s-rows">
@@ -276,8 +285,39 @@ const rail = [
       </ul>
     </section>
 
-    <footer class="s-colophon">
-      <p class="s-quote">
+    <section class="s-section s-activity" id="activity">
+      <div class="s-head">
+        <span class="s-head__num">07</span>
+        <h2 class="s-head__label">Activity</h2>
+        <span class="s-head__meta">GitHub · last 12 months</span>
+      </div>
+
+      <div class="s-activity__body" data-activity>
+        <p class="s-activity__summary" data-activity-summary></p>
+        <div class="s-activity__scroll">
+          <div class="s-activity__cal" data-calendar aria-hidden="true" hidden></div>
+        </div>
+        <p class="s-activity__legend" aria-hidden="true">
+          <span>Less</span>
+          <span data-level="0"></span><span data-level="1"></span><span data-level="2"></span><span data-level="3"></span><span data-level="4"></span>
+          <span>More</span>
+        </p>
+        <p class="s-activity__note" data-activity-note hidden></p>
+      </div>
+    </section>
+
+    <section class="s-section s-books" id="reading">
+      <div class="s-head">
+        <span class="s-head__num">08</span>
+        <h2 class="s-head__label">Reading</h2>
+        <span class="s-head__meta">Ten books</span>
+      </div>
+
+      <Bookshelf />
+    </section>
+
+    <footer class="s-colophon" id="colophon">
+      <p class="s-quote" data-quote>
         Assume the network is bad, assume the input is malformed, and find out whether anyone
         actually uses the thing.
       </p>
@@ -288,8 +328,15 @@ const rail = [
 
       <div class="s-colophon__foot">
         <span>© {new Date().getFullYear()} Yudha Bhakti Nugraha</span>
+        <span class="s-visits" data-visits hidden></span>
+        <button class="s-top-link" type="button" data-to-top aria-label="Back to top" hidden>
+          ↑ TOP
+        </button>
         <span>Astro · Cloudflare</span>
       </div>
     </footer>
   </div>
-</ShellLayout>
+
+  <script is:inline>
+{const r=e=>document.querySelector(e),a=r("[data-calendar]"),d=r("[data-activity-summary]"),u=r("[data-activity-note]");if(a&&d&&window.fetch){const e=()=>{a.hidden=!0,d.textContent="",u&&(u.textContent="Contribution activity is unavailable.",u.hidden=!1)};fetch("https://github-contributions-api.jogruber.de/v4/yudhabhaktin?y=last").then(t=>t.ok?t.json():Promise.reject()).then(t=>{const c=Array.isArray(t.contributions)?t.contributions:[];if(!c.length)throw 0;const k=new Date(c[0].date+"T00:00:00Z").getUTCDay(),x=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],C=[],y=[];let b=0,N=-1;c.forEach((n,i)=>{const o=new Date(n.date+"T00:00:00Z"),l=Math.floor((i+k)/7),s=o.getUTCDay(),g=o.getUTCMonth();b=Math.max(b,l+1),C.push([n,l,s,Math.max(0,Math.min(4,Number(n.level)||0))]),g!==N&&g%3===0&&(y.some(D=>D[1]===l)||y.push([g,l]),N=g)}),a.style.setProperty("--weeks",String(b)),a.replaceChildren();const S=document.createDocumentFragment();for(const[n,i]of y){const o=document.createElement("span");o.className="s-activity__month",o.textContent=x[n],o.style.gridColumn=`${i+1} / span 4`,o.style.gridRow="1",S.append(o)}a.append(S);const M=document.createDocumentFragment();for(const[n,i,o,l]of C){const s=document.createElement("span");s.className="s-activity__cell",s.dataset.level=String(l),s.title=`${n.date} \xB7 ${n.count}`,s.style.gridColumn=String(i+1),s.style.gridRow=String(o+2),M.append(s)}a.append(M),a.hidden=!1;const A=t.total&&Number.isFinite(Number(t.total.lastYear))?Number(t.total.lastYear):c.reduce((n,i)=>n+(Number(i.count)||0),0);d.textContent=`${A.toLocaleString("en-GB")} contributions in the last year`}).catch(e)}const m=r("[data-visits]");m&&window.fetch&&fetch("https://abacus.jasoncameron.dev/hit/yudhabhakti.com/home").then(e=>e.ok?e.json():Promise.reject()).then(e=>{const t=Number(e.value);if(!Number.isFinite(t))throw 0;m.textContent=`${t.toLocaleString("en-GB")} ${t === 1 ? "visit" : "visits"}`,m.hidden=!1}).catch(()=>{});const h=r("[data-progress-bar]"),f=r("[data-to-top]"),T=[...document.querySelectorAll(".s-hero, .s-section, .s-colophon")];let p=0;const v=()=>{if(p=0,f&&(f.hidden=scrollY<=400),h){const e=scrollY+innerHeight*.38;let t=0;for(const c of T)c.offsetTop<=e&&(t=c.offsetTop);h.style.top=`${t}px`}},w=()=>{p||(p=requestAnimationFrame(v))};addEventListener("scroll",()=>{h?.setAttribute("data-armed",""),w()},{passive:!0}),addEventListener("resize",w,{passive:!0}),v(),f?.addEventListener("click",()=>{scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})})}
+</script>
