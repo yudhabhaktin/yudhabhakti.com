@@ -1,0 +1,142 @@
+---
+import { SITE, NAV } from '../consts';
+import Seo, { type Props as SeoProps } from '../components/Seo.astro';
+import '../styles/global.css';
+import '../styles/shell.css';
+
+export type Props = SeoProps & {
+  /** Sections rendered in the fixed rail. Omit to hide the rail. */
+  rail?: { id: string; label: string }[];
+};
+
+const props = Astro.props;
+const rail = props.rail ?? [];
+const path = Astro.url.pathname.replace(/(?<=.)\/$/, '');
+---
+
+<!doctype html>
+<html lang={SITE.locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+
+    <script is:inline>
+      {
+        const pinned = localStorage.getItem('color-scheme');
+        if (pinned === 'light' || pinned === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = pinned;
+          document.documentElement.classList.add(`theme-${pinned}`);
+        }
+      }
+    </script>
+
+    <Seo {...props} />
+  </head>
+
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+
+    {
+      rail.length > 0 && (
+        <nav class="s-rail" aria-label="Sections" data-rail>
+          <ol>
+            {rail.map((s, i) => (
+              <li>
+                <a href={`#${s.id}`} data-rail-link={s.id}>
+                  <span class="s-rail__label">{s.label}</span>
+                  <span class="s-rail__tick" aria-hidden="true"></span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )
+    }
+
+    <main id="main" data-shell>
+      <slot />
+    </main>
+
+    <script is:inline>
+      {
+        // Clock in the kicker — the reader's clock is wrong for this, it
+        // should read Jakarta time whatever the device.
+        const clocks = document.querySelectorAll('[data-clock]');
+        if (clocks.length > 0) {
+          const tick = () => {
+            const now = new Date();
+            const t = new Intl.DateTimeFormat('en-GB', {
+              timeZone: 'Asia/Jakarta',
+              hour: '2-digit',
+              minute: '2-digit',
+              hour12: false,
+            }).format(now);
+            clocks.forEach((c) => (c.textContent = `${t} WIB`));
+          };
+          tick();
+          setInterval(tick, 30000);
+        }
+
+        // Section rail: mark the section currently in view.
+        const links = Array.from(document.querySelectorAll('[data-rail-link]'));
+        const targets = links
+          .map((a) => document.getElementById(a.dataset.railLink))
+          .filter(Boolean);
+
+        if (targets.length > 0) {
+          const setActive = (id) => {
+            links.forEach((a) =>
+              a.dataset.railLink === id
+                ? a.setAttribute('data-active', '')
+                : a.removeAttribute('data-active'),
+            );
+          };
+
+          const io = new IntersectionObserver(
+            (entries) => {
+              const visible = entries
+                .filter((e) => e.isIntersecting)
+                .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+              if (visible) setActive(visible.target.id);
+            },
+            { rootMargin: '-20% 0px -65% 0px', threshold: 0 },
+          );
+
+          targets.forEach((t) => io.observe(t));
+        }
+
+        // Theme toggle, same contract as BaseLayout: pinned -> system -> pinned opposite.
+        const root = document.documentElement;
+        const meta = document.querySelector('meta[name="color-scheme"]');
+        const systemDark = matchMedia('(prefers-color-scheme: dark)');
+
+        const apply = (value) => {
+          root.classList.remove('theme-light', 'theme-dark');
+          if (value) {
+            root.classList.add(`theme-${value}`);
+            meta.content = value;
+            localStorage.setItem('color-scheme', value);
+          } else {
+            meta.content = 'light dark';
+            localStorage.removeItem('color-scheme');
+          }
+        };
+
+        document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const pinned = localStorage.getItem('color-scheme');
+            apply(pinned ? null : systemDark.matches ? 'light' : 'dark');
+          });
+        });
+
+        const nav = document.querySelector('[data-nav]');
+        const toggle = document.querySelector('[data-nav-toggle]');
+        toggle?.addEventListener('click', () => {
+          const open = nav?.toggleAttribute('data-open');
+          toggle.setAttribute('aria-expanded', String(Boolean(open)));
+        });
+      }
+    </script>
+  </body>
+</html>

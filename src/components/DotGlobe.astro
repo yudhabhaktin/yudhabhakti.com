@@ -1,0 +1,56 @@
+---
+/**
+ * Orthographic dot globe, centred on Jakarta (6.2°S, 106.8°E) and drawn as a
+ * latitude/longitude lattice. No map data, no image — the landmasses are
+ * implied, and the only assertive mark is the one that says where this is
+ * being written from.
+ */
+
+const R = 96;
+const CX = 110;
+const CY = 104;
+const LAT0 = (-6.2 * Math.PI) / 180;
+const LON0 = (106.8 * Math.PI) / 180;
+
+type Dot = { x: number; y: number; z: number };
+
+const dots: Dot[] = [];
+
+for (let lat = -80; lat <= 80; lat += 8) {
+  const phi = (lat * Math.PI) / 180;
+  for (let lon = -180; lon < 180; lon += 6) {
+    const lam = (lon * Math.PI) / 180 - LON0;
+    const z = Math.sin(LAT0) * Math.sin(phi) + Math.cos(LAT0) * Math.cos(phi) * Math.cos(lam);
+    if (z <= 0.02) continue;
+    const x = Math.cos(phi) * Math.sin(lam);
+    const y = Math.cos(LAT0) * Math.sin(phi) - Math.sin(LAT0) * Math.cos(phi) * Math.cos(lam);
+    dots.push({ x: CX + x * R, y: CY - y * R, z });
+  }
+}
+
+// Jakarta itself, in the accent.
+const jx = CX;
+const jy = CY - R * (Math.cos(LAT0) * Math.sin(LAT0) - Math.sin(LAT0) * Math.cos(LAT0));
+---
+
+<svg
+  class="s-globe__svg"
+  viewBox="0 -4 220 220"
+  aria-hidden="true"
+  focusable="false"
+>
+  <circle cx={CX} cy={CY} r={R + 10} class="s-globe__rim" />
+  {
+    dots.map((d) => (
+      <circle
+        cx={d.x.toFixed(2)}
+        cy={d.y.toFixed(2)}
+        r={(0.45 + d.z * 0.95).toFixed(2)}
+        class="s-globe__dot"
+        opacity={(0.18 + d.z * 0.62).toFixed(2)}
+      />
+    ))
+  }
+  <circle cx={jx} cy={jy} r="9" class="s-globe__pulse" />
+  <circle cx={jx} cy={jy} r="2.8" class="s-globe__mark" />
+</svg>
