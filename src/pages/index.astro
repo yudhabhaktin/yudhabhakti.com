@@ -71,11 +71,16 @@ const rail = [
   { id: 'stack', label: 'Stack' },
   { id: 'numbers', label: 'Numbers' },
   { id: 'elsewhere', label: 'Elsewhere' },
+  { id: 'activity', label: 'Activity' },
 ];
 ---
 
 <ShellLayout rail={rail}>
   <div class="s-frame">
+    <div class="s-progress" aria-hidden="true">
+      <span class="s-progress__bar" data-progress-bar></span>
+    </div>
+
     <header class="s-top">
       <a class="s-brand" href="/"><span aria-hidden="true"></span>yudha bhakti</a>
 
@@ -278,8 +283,29 @@ const rail = [
       </ul>
     </section>
 
-    <footer class="s-colophon">
-      <p class="s-quote">
+    <section class="s-section s-activity" id="activity">
+      <div class="s-head">
+        <span class="s-head__num">07</span>
+        <h2 class="s-head__label">Activity</h2>
+        <span class="s-head__meta">GitHub · last 12 months</span>
+      </div>
+
+      <div class="s-activity__body" data-activity>
+        <p class="s-activity__summary" data-activity-summary></p>
+        <div class="s-activity__scroll">
+          <div class="s-activity__cal" data-calendar aria-hidden="true" hidden></div>
+        </div>
+        <p class="s-activity__legend" aria-hidden="true">
+          <span>Less</span>
+          <span data-level="0"></span><span data-level="1"></span><span data-level="2"></span><span data-level="3"></span><span data-level="4"></span>
+          <span>More</span>
+        </p>
+        <p class="s-activity__note" data-activity-note hidden></p>
+      </div>
+    </section>
+
+    <footer class="s-colophon" id="colophon">
+      <p class="s-quote" data-quote>
         Assume the network is bad, assume the input is malformed, and find out whether anyone
         actually uses the thing.
       </p>
@@ -290,8 +316,15 @@ const rail = [
 
       <div class="s-colophon__foot">
         <span>© {new Date().getFullYear()} Yudha Bhakti Nugraha</span>
+        <span class="s-visits" data-visits hidden></span>
+        <button class="s-top-link" type="button" data-to-top aria-label="Back to top" hidden>
+          ↑ TOP
+        </button>
         <span>Astro · Cloudflare</span>
       </div>
     </footer>
   </div>
-</ShellLayout>
+
+  <script is:inline>
+{const r=e=>document.querySelector(e),a=r("[data-calendar]"),d=r("[data-activity-summary]"),u=r("[data-activity-note]");if(a&&d&&window.fetch){const e=()=>{a.hidden=!0,d.textContent="",u&&(u.textContent="Contribution activity is unavailable.",u.hidden=!1)};fetch("https://github-contributions-api.jogruber.de/v4/yudhabhaktin?y=last").then(t=>t.ok?t.json():Promise.reject()).then(t=>{const c=Array.isArray(t.contributions)?t.contributions:[];if(!c.length)throw 0;const k=new Date(c[0].date+"T00:00:00Z").getUTCDay(),x=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],C=[],y=[];let b=0,N=-1;c.forEach((n,i)=>{const o=new Date(n.date+"T00:00:00Z"),l=Math.floor((i+k)/7),s=o.getUTCDay(),g=o.getUTCMonth();b=Math.max(b,l+1),C.push([n,l,s,Math.max(0,Math.min(4,Number(n.level)||0))]),g!==N&&g%3===0&&(y.some(D=>D[1]===l)||y.push([g,l]),N=g)}),a.style.setProperty("--weeks",String(b)),a.replaceChildren();const S=document.createDocumentFragment();for(const[n,i]of y){const o=document.createElement("span");o.className="s-activity__month",o.textContent=x[n],o.style.gridColumn=`${i+1} / span 4`,o.style.gridRow="1",S.append(o)}a.append(S);const M=document.createDocumentFragment();for(const[n,i,o,l]of C){const s=document.createElement("span");s.className="s-activity__cell",s.dataset.level=String(l),s.title=`${n.date} \xB7 ${n.count}`,s.style.gridColumn=String(i+1),s.style.gridRow=String(o+2),M.append(s)}a.append(M),a.hidden=!1;const A=t.total&&Number.isFinite(Number(t.total.lastYear))?Number(t.total.lastYear):c.reduce((n,i)=>n+(Number(i.count)||0),0);d.textContent=`${A.toLocaleString("en-GB")} contributions in the last year`}).catch(e)}const m=r("[data-visits]");m&&window.fetch&&fetch("https://abacus.jasoncameron.dev/hit/yudhabhakti.com/home").then(e=>e.ok?e.json():Promise.reject()).then(e=>{const t=Number(e.value);if(!Number.isFinite(t))throw 0;m.textContent=`${t.toLocaleString("en-GB")} ${t === 1 ? "visit" : "visits"}`,m.hidden=!1}).catch(()=>{});const h=r("[data-progress-bar]"),f=r("[data-to-top]"),T=[...document.querySelectorAll(".s-hero, .s-section, .s-colophon")];let p=0;const v=()=>{if(p=0,f&&(f.hidden=scrollY<=400),h){const e=scrollY+innerHeight*.38;let t=0;for(const c of T)c.offsetTop<=e&&(t=c.offsetTop);h.style.top=`${t}px`}},w=()=>{p||(p=requestAnimationFrame(v))};addEventListener("scroll",()=>{h?.setAttribute("data-armed",""),w()},{passive:!0}),addEventListener("resize",w,{passive:!0}),v(),f?.addEventListener("click",()=>{scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})})}
+</script>
