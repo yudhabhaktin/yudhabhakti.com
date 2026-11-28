@@ -1,12 +1,13 @@
 ---
 /**
- * The masthead strip: five frames of a contact sheet, drawn rather than
+ * The contact-sheet strip: five frames of a contact sheet, drawn rather than
  * photographed. Each frame is one stage of the career — satellite, toll gate,
  * factory floor, booth, this city — as a halftone silhouette, the way a
  * contact sheet shows a roll of film: same frame, different exposure.
  *
  * Generated server-side from fixed shapes, so the strip is identical on every
- * build and costs no image bytes. Decorative: aria-hidden.
+ * build and costs no image bytes. Decorative, aria-hidden on the wrapper;
+ * captions are HTML.
  */
 
 const FRAMES = [
@@ -18,11 +19,11 @@ const FRAMES = [
 ];
 
 const W = 1200;
-const H = 244;
-const PAD = 16;
+const H = 196;
+const PAD = 0;
 const GAP = 12;
 const FW = (W - PAD * 2 - GAP * (FRAMES.length - 1)) / FRAMES.length;
-const FY = 18;
+const FY = 0;
 const FH = 196;
 
 type Shape = {
@@ -133,59 +134,71 @@ const frames = FRAMES.map((f, i) => ({
 }));
 ---
 
-<svg class="s-strip" viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false">
-  <defs>
-    <pattern id="halftone" width="3.6" height="3.6" patternUnits="userSpaceOnUse">
-      <circle cx="0.9" cy="0.9" r="0.95" class="s-strip__dotfill" />
-    </pattern>
-    <pattern id="halftone-light" width="4.4" height="4.4" patternUnits="userSpaceOnUse">
-      <circle cx="0.9" cy="0.9" r="0.72" class="s-strip__dotfill" opacity="0.62" />
-    </pattern>
-  </defs>
+<div class="s-strip" aria-hidden="true">
+  <svg class="s-strip__svg" viewBox={`0 0 ${W} ${H}`} focusable="false">
+    <defs>
+      <pattern id="halftone" width="3.6" height="3.6" patternUnits="userSpaceOnUse">
+        <circle cx="0.9" cy="0.9" r="0.95" class="s-strip__dotfill" />
+      </pattern>
+      <pattern id="halftone-light" width="4.4" height="4.4" patternUnits="userSpaceOnUse">
+        <circle cx="0.9" cy="0.9" r="0.72" class="s-strip__dotfill" opacity="0.62" />
+      </pattern>
+    </defs>
 
-  {
-    frames.map((f, i) => {
-      const s = f.shape;
-      const mx = f.x + s.mark[0] * FW;
-      const my = FY + s.mark[1] * FH;
-      return (
-        <g>
-          <clipPath id={`clip-${f.code}`}>
-            <rect x={f.x} y={FY} width={FW} height={FH} />
-          </clipPath>
-          <g clip-path={`url(#clip-${f.code})`}>
-            <rect x={f.x} y={FY} width={FW} height={FH} class="s-strip__well" />
-            <line
-              class="s-strip__ground"
-              x1={f.x}
-              y1={FY + FH * 0.86}
-              x2={f.x + FW}
-              y2={FY + FH * 0.86}
-            />
-            <path
-              d={place(s.d, f.x, FY, FW, FH)}
-              fill={i % 2 === 0 ? 'url(#halftone)' : 'url(#halftone-light)'}
-            />
-            {s.lens && (
-              <circle
-                cx={f.x + s.lens[0] * FW}
-                cy={FY + s.lens[1] * FH}
-                r={s.lens[2] * FW}
-                class="s-strip__lens"
+    {
+      frames.map((f, i) => {
+        const s = f.shape;
+        const mx = f.x + s.mark[0] * FW;
+        const my = FY + s.mark[1] * FH;
+        const isNow = i === frames.length - 1;
+        return (
+          <g>
+            <clipPath id={`clip-${f.code}`}>
+              <rect x={f.x} y={FY} width={FW} height={FH} />
+            </clipPath>
+            <g clip-path={`url(#clip-${f.code})`}>
+              <rect x={f.x} y={FY} width={FW} height={FH} class="s-strip__well" />
+              <line
+                class="s-strip__ground"
+                x1={f.x}
+                y1={FY + FH * 0.86}
+                x2={f.x + FW}
+                y2={FY + FH * 0.86}
               />
-            )}
-            <circle class="s-strip__halo" cx={mx} cy={my} r="8" />
-            <circle class="s-strip__mark" cx={mx} cy={my} r="2" />
+              <path
+                d={place(s.d, f.x, FY, FW, FH)}
+                fill={i % 2 === 0 ? 'url(#halftone)' : 'url(#halftone-light)'}
+              />
+              {s.lens && (
+                <circle
+                  cx={f.x + s.lens[0] * FW}
+                  cy={FY + s.lens[1] * FH}
+                  r={s.lens[2] * FW}
+                  class="s-strip__lens"
+                />
+              )}
+              {isNow && (
+                <>
+                  <circle class="s-strip__halo" cx={mx} cy={my} r="8" />
+                  <circle class="s-strip__mark" cx={mx} cy={my} r="2" />
+                </>
+              )}
+            </g>
+            <rect class="s-strip__edge" x={f.x} y={FY} width={FW} height={FH} />
           </g>
-          <rect class="s-strip__edge" x={f.x} y={FY} width={FW} height={FH} />
-          <text class="s-strip__cap" x={f.x} y={FY + FH + 15}>
-            {f.code} · {f.label}
-          </text>
-          <text class="s-strip__cap s-strip__cap--end" x={f.x + FW} y={FY + FH + 15}>
-            {f.year}
-          </text>
-        </g>
-      );
-    })
-  }
-</svg>
+        );
+      })
+    }
+  </svg>
+
+  <ol class="s-strip__caps">
+    {
+      frames.map((f) => (
+        <li>
+          <span>{f.label}</span>
+          <span>{f.year}</span>
+        </li>
+      ))
+    }
+  </ol>
+</div>

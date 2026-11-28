@@ -35,7 +35,7 @@ const jy = CY - R * (Math.cos(LAT0) * Math.sin(LAT0) - Math.sin(LAT0) * Math.cos
 
 <svg
   class="s-globe__svg"
-  viewBox="0 0 220 210"
+  viewBox="0 -4 220 220"
   aria-hidden="true"
   focusable="false"
 >
@@ -53,5 +53,4 @@ const jy = CY - R * (Math.cos(LAT0) * Math.sin(LAT0) - Math.sin(LAT0) * Math.cos
   }
   <circle cx={jx} cy={jy} r="9" class="s-globe__pulse" />
   <circle cx={jx} cy={jy} r="2.8" class="s-globe__mark" />
-  <text class="s-globe__tag" x={jx + 12} y={jy - 7}>JKT</text>
 </svg>

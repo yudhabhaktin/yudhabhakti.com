@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import ShellLayout from '../layouts/ShellLayout.astro';
 import ContactStrip from '../components/ContactStrip.astro';
 import DotGlobe from '../components/DotGlobe.astro';
-import { SITE, SOCIAL } from '../consts';
+import { SITE } from '../consts';
 
 const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.published.valueOf() - a.data.published.valueOf(),
@@ -56,10 +56,10 @@ const projects = [
 ];
 
 const stack = [
-  { n: '01', label: 'Language', items: 'TypeScript, Go, Python, C/C++, SQL' },
-  { n: '02', label: 'Cloud', items: 'AWS, GCP, Azure, Terraform, Ansible, landing zones' },
-  { n: '03', label: 'Platform', items: 'GitHub Enterprise, Actions, Docker, Linux, ELK, Grafana' },
-  { n: '04', label: 'Applied AI', items: 'Computer vision, RAG, TensorFlow, PyTorch, TensorRT, Jetson' },
+  { label: 'Language', items: 'TypeScript, Go, Python, C/C++, SQL' },
+  { label: 'Cloud', items: 'AWS, GCP, Azure, Terraform, Ansible, landing zones' },
+  { label: 'Platform', items: 'GitHub Enterprise, Actions, Docker, Linux, ELK, Grafana' },
+  { label: 'Applied AI', items: 'Computer vision, RAG, TensorFlow, PyTorch, TensorRT, Jetson' },
 ];
 
 const years = new Date().getFullYear() - 2015;
@@ -93,29 +93,11 @@ const rail = [
       </nav>
     </header>
 
-    <div class="s-mast">
-      <div class="s-mast__bar">
-        <div class="s-mast__left">
-          <span>Roll 001</span>
-          <span>Jakarta</span>
-        </div>
-        <div class="s-mast__right">
-          <span data-clock>— WIB</span>
-          <span>400 ISO</span>
-        </div>
-      </div>
-      <div class="s-strip-wrap">
-        <div class="s-strip-scroll">
-          <ContactStrip />
-        </div>
-      </div>
-    </div>
-
     <section class="s-hero">
       <p class="s-kicker">
         <span>Engineer</span>
-        <span>Jakarta, Indonesia</span>
-        <span>6.2°S 106.8°E</span>
+        <span>Jakarta</span>
+        <span data-clock>— WIB</span>
       </p>
 
       <h1 class="s-name">Yudha Bhakti <em>Nugraha</em></h1>
@@ -129,18 +111,18 @@ const rail = [
         <strong>enterprise integration, platform work and applied AI</strong>, but I started in
         embedded systems, and it still shows in how I build.
       </p>
-
-      <ul class="s-inline">
-        {SOCIAL.map((s) => <li><a href={s.href} rel="me noopener">{s.label}</a></li>)}
-        <li><a href="/rss.xml">RSS</a></li>
-      </ul>
     </section>
+
+    <div class="s-strip-wrap">
+      <div class="s-strip-scroll">
+        <ContactStrip />
+      </div>
+    </div>
 
     <section class="s-section" id="now">
       <div class="s-head">
         <span class="s-head__num">01</span>
-        <span class="s-head__label">Now</span>
-        <span class="s-head__rule"></span>
+        <h2 class="s-head__label">Now</h2>
         <span class="s-head__meta">Updated Nov 2026</span>
       </div>
 
@@ -166,8 +148,7 @@ const rail = [
     <section class="s-section" id="work">
       <div class="s-head">
         <span class="s-head__num">02</span>
-        <span class="s-head__label">Selected work</span>
-        <span class="s-head__rule"></span>
+        <h2 class="s-head__label">Selected work</h2>
         <span class="s-head__meta">{projects.length} of 7</span>
       </div>
 
@@ -178,7 +159,7 @@ const rail = [
               <a href={p.href}>
                 <span class="s-row__tag">{p.year}</span>
                 <span class="s-row__title">{p.name}</span>
-                <span class="s-row__arrow">↗</span>
+                <span class="s-row__arrow" aria-hidden="true">↗</span>
                 <span class="s-row__desc">{p.desc}</span>
               </a>
             </li>
@@ -192,8 +173,7 @@ const rail = [
     <section class="s-section" id="writing">
       <div class="s-head">
         <span class="s-head__num">03</span>
-        <span class="s-head__label">Writing</span>
-        <span class="s-head__rule"></span>
+        <h2 class="s-head__label">Writing</h2>
         <span class="s-head__meta">{posts.length} essays</span>
       </div>
 
@@ -204,7 +184,7 @@ const rail = [
               <a href={`/writing/${post.id}`}>
                 <span class="s-row__tag">{fmt(post.data.published)}</span>
                 <span class="s-row__title">{post.data.title}</span>
-                <span class="s-row__arrow">→</span>
+                <span class="s-row__arrow" aria-hidden="true">→</span>
                 <span class="s-row__desc">{post.data.description}</span>
               </a>
             </li>
@@ -218,8 +198,7 @@ const rail = [
     <section class="s-section" id="stack">
       <div class="s-head">
         <span class="s-head__num">04</span>
-        <span class="s-head__label">Stack</span>
-        <span class="s-head__rule"></span>
+        <h2 class="s-head__label">Stack</h2>
         <span class="s-head__meta">What I actually use</span>
       </div>
 
@@ -227,10 +206,7 @@ const rail = [
         {
           stack.map((g) => (
             <div>
-              <dt>
-                <span>{g.n}</span>
-                {g.label}
-              </dt>
+              <dt>{g.label}</dt>
               <dd>{g.items}</dd>
             </div>
           ))
@@ -241,8 +217,7 @@ const rail = [
     <section class="s-section" id="numbers">
       <div class="s-head">
         <span class="s-head__num">05</span>
-        <span class="s-head__label">Numbers</span>
-        <span class="s-head__rule"></span>
+        <h2 class="s-head__label">Numbers</h2>
         <span class="s-head__meta">Counted, not claimed</span>
       </div>
 
@@ -269,8 +244,7 @@ const rail = [
     <section class="s-section" id="elsewhere">
       <div class="s-head">
         <span class="s-head__num">06</span>
-        <span class="s-head__label">Elsewhere</span>
-        <span class="s-head__rule"></span>
+        <h2 class="s-head__label">Elsewhere</h2>
         <span class="s-head__meta">Open to the right problems</span>
       </div>
 
@@ -307,10 +281,10 @@ const rail = [
         Assume the network is bad, assume the input is malformed, and find out whether anyone
         actually uses the thing.
       </p>
-      <p class="s-quote__by">How I build — /about</p>
+      <p class="s-quote__by">How I build — <a href="/about">/about</a></p>
 
       <DotGlobe />
-      <p class="s-globe__label">Jakarta · UTC+7 · <span data-clock>— WIB</span></p>
+      <p class="s-globe__label">Jakarta · 6.2°S 106.8°E · UTC+7</p>
 
       <div class="s-colophon__foot">
         <span>© {new Date().getFullYear()} Yudha Bhakti Nugraha</span>

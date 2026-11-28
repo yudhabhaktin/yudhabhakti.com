@@ -44,8 +44,8 @@ const path = Astro.url.pathname.replace(/(?<=.)\/$/, '');
             {rail.map((s, i) => (
               <li>
                 <a href={`#${s.id}`} data-rail-link={s.id}>
-                  <span class="s-rail__dot" aria-hidden="true"></span>
                   <span class="s-rail__label">{s.label}</span>
+                  <span class="s-rail__tick" aria-hidden="true"></span>
                 </a>
               </li>
             ))}
@@ -60,7 +60,7 @@ const path = Astro.url.pathname.replace(/(?<=.)\/$/, '');
 
     <script is:inline>
       {
-        // Clock in the masthead — the reader's clock is wrong for this, it
+        // Clock in the kicker — the reader's clock is wrong for this, it
         // should read Jakarta time whatever the device.
         const clocks = document.querySelectorAll('[data-clock]');
         if (clocks.length > 0) {
