@@ -164,7 +164,7 @@
   /* --- hero ------------------------------------------------------------ */
 
   .s-hero {
-    padding: 2.4rem 1.6rem 2.2rem;
+    padding: 2.4rem 1.6rem 1.8rem;
   }
 
   .s-kicker {
@@ -318,7 +318,7 @@
   .s-inline {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem 1.1rem;
+    gap: 0.4rem 1.4rem;
     list-style: none;
     margin: 0;
     padding: 0;
