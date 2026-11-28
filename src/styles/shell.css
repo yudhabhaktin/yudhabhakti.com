@@ -775,6 +775,249 @@
     color: var(--meta);
   }
 
+  /* --- bookshelf -------------------------------------------------------- */
+
+  /*
+   * A single rule, ten spines standing on it. The row itself is centred and
+   * only as wide as the books; the rule runs the full frame. On desktop the
+   * covers float in a reserved stage above the shelf; below 34rem the stage
+   * collapses and the open cover sits inline under its spine.
+   */
+  .s-shelf-scroll {
+    display: block;
+  }
+
+  .s-shelf {
+    --shelf-h: 170px;
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.65rem;
+    margin: 0;
+    padding: 8rem 0 0;
+    list-style: none;
+  }
+
+  .s-shelf::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    block-size: 6px;
+    border-block-start: 1px solid color-mix(in oklab, var(--ink) 42%, transparent);
+    background: linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--ink) 9%, var(--paper)),
+      transparent
+    );
+    pointer-events: none;
+  }
+
+  .s-shelf__item {
+    position: relative;
+    z-index: 0;
+    display: grid;
+    grid-template-rows: var(--shelf-h) auto;
+    justify-items: center;
+    inline-size: max-content;
+  }
+
+  .s-shelf__item:focus-within,
+  .s-shelf__item[data-open] {
+    z-index: 3;
+  }
+
+  .s-spine {
+    grid-row: 1;
+    align-self: end;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.3rem;
+    inline-size: var(--bw);
+    block-size: var(--bh);
+    margin: 0;
+    padding: 0.4rem 0.1rem 0.3rem;
+    font: inherit;
+    color: var(--ink);
+    background: var(--spine);
+    border: 1px solid color-mix(in oklab, var(--ink) 16%, transparent);
+    border-inline-start: 2px solid color-mix(in oklab, var(--ink) 28%, transparent);
+    border-radius: 1px 1px 0 0;
+    box-shadow: inset -2px 0 color-mix(in oklab, var(--ink) 7%, transparent);
+    cursor: pointer;
+    transform: rotate(var(--tilt));
+    transform-origin: 50% 100%;
+  }
+
+  .s-spine__title {
+    flex: 1 1 auto;
+    inline-size: 100%;
+    min-block-size: 0;
+    overflow: hidden;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.15;
+    letter-spacing: 0.015em;
+    text-transform: uppercase;
+    text-align: start;
+  }
+
+  .s-spine__author {
+    max-block-size: 2.75rem;
+    overflow: hidden;
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+    font-family: var(--font-mono);
+    font-size: 0.4375rem;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    color: color-mix(in oklab, var(--ink) 72%, transparent);
+  }
+
+  .s-shelf__item:focus-within .s-spine,
+  .s-shelf__item[data-open] .s-spine {
+    border-inline-start-color: var(--accent);
+  }
+
+  .s-cover {
+    position: absolute;
+    inset-block-end: calc(var(--shelf-h) + 0.55rem);
+    inset-inline-start: 0;
+    z-index: 3;
+    inline-size: 17rem;
+    max-inline-size: 84vw;
+    padding: 0.85rem 0.95rem 0.9rem;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-block-start: 2px solid var(--accent);
+    box-shadow: 0 0.75rem 2rem color-mix(in oklab, var(--ink) 14%, transparent);
+    text-align: start;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    translate: 0 0;
+  }
+
+  .s-shelf__item:nth-last-child(-n + 3) .s-cover {
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+  }
+
+  .s-shelf__item[data-open] .s-cover {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .s-cover__title {
+    margin: 0 0 0.35rem;
+    font-family: var(--font-serif);
+    font-size: 1.0625rem;
+    font-weight: 400;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  .s-cover__meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 0.75rem;
+    margin: 0 0 0.5rem;
+    font-family: var(--font-mono);
+    font-size: var(--code);
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--meta);
+  }
+
+  .s-cover__meta span:last-child {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .s-cover__note {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  @media (hover: hover) {
+    .s-shelf__item:hover .s-spine {
+      border-inline-start-color: var(--accent);
+    }
+  }
+
+  @media (max-width: 34rem) {
+    .s-shelf-scroll {
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+
+    .s-shelf-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .s-shelf {
+      justify-content: flex-start;
+      gap: 0.75rem;
+      padding: 0;
+      inline-size: max-content;
+      min-inline-size: 100%;
+    }
+
+    .s-shelf::before {
+      inset-block-start: var(--shelf-h);
+      inset-block-end: auto;
+    }
+
+    .s-shelf__item {
+      inline-size: 10.5rem;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+
+    .s-shelf__item:last-child {
+      scroll-snap-align: end;
+    }
+
+    .s-cover {
+      position: static;
+      display: none;
+      inline-size: 100%;
+      max-inline-size: none;
+      margin-block-start: 0.5rem;
+      padding: 0.7rem 0.75rem 0.75rem;
+      box-shadow: none;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: none;
+    }
+
+    .s-shelf__item:nth-last-child(-n + 3) .s-cover {
+      inset-inline: auto;
+    }
+
+    .s-shelf__item[data-open] .s-cover {
+      display: block;
+    }
+
+    .s-cover__title {
+      font-size: 0.9375rem;
+    }
+  }
+
   /* --- contact strip --------------------------------------------------- */
 
   .s-strip-wrap {
@@ -795,18 +1038,18 @@
   }
 
   .s-strip {
-    min-inline-size: 77.75rem;
+    min-inline-size: 86.5rem;
   }
 
   @media (max-width: 34rem) {
     .s-strip {
-      min-inline-size: 64rem;
+      min-inline-size: 71.25rem;
     }
   }
 
   .s-strip__grid {
     display: grid;
-    grid-template-columns: repeat(9, minmax(0, 1fr));
+    grid-template-columns: repeat(10, minmax(0, 1fr));
     gap: 12px;
     margin: 0;
     padding: 0;
@@ -844,7 +1087,7 @@
     color: var(--meta);
   }
 
-  /* Nine frames do not fit one row at 46rem, so the sheet wraps to 5 + 4 on
+  /* Ten frames do not fit one row at 46rem, so the sheet wraps to 5 + 5 on
      desktop and scrolls a single row on a phone. The fade is the only affordance
      the phone row gets, and it disappears the moment everything fits. */
   @media (max-width: 59.99rem) {
@@ -853,8 +1096,20 @@
       mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
     }
 
+    /* Let the sheet end clear of the fade, so the last caption can be read
+       in full at the maximum scroll offset. */
+    .s-strip {
+      padding-inline-end: 3rem;
+    }
+
     .s-strip__item {
       scroll-snap-align: start;
+    }
+
+    /* End-align the last frame: its start is past the maximum scroll offset,
+       so starting it would leave the caption clipped at the right edge. */
+    .s-strip__item:last-child {
+      scroll-snap-align: end;
     }
   }
 
@@ -1131,6 +1386,31 @@
       }
       50% {
         opacity: 0.38;
+      }
+    }
+
+    /* Bookshelf: the 6px lift, the amber edge and the cover slide. */
+    .s-spine {
+      transition: transform 160ms ease, border-color 160ms ease;
+    }
+
+    .s-cover {
+      translate: 0 6px;
+      transition: opacity 160ms ease, translate 160ms ease, visibility 160ms;
+    }
+
+    .s-shelf__item[data-open] .s-spine {
+      transform: translateY(-6px) rotate(var(--tilt));
+    }
+
+    .s-shelf__item[data-open] .s-cover {
+      translate: 0 0;
+    }
+
+    @media (max-width: 34rem) {
+      .s-cover {
+        translate: 0 0;
+        transition: opacity 160ms ease;
       }
     }
 

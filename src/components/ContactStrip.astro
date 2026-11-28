@@ -1,10 +1,10 @@
 ---
 /**
- * The contact-sheet strip: nine frames of a contact sheet, drawn rather than
+ * The contact-sheet strip: ten frames of a contact sheet, drawn rather than
  * photographed. Each frame is one stage of the career — antenna, robot, portal
- * monitor, gauge, toll gantry, palms, factory, booth, office — as a halftone
- * silhouette, the way a contact sheet shows a roll of film: same frame,
- * different exposure.
+ * monitor, gauge, toll gantry, palms, factory, tower, booth, office — as a
+ * halftone silhouette, the way a contact sheet shows a roll of film: same
+ * frame, different exposure.
  *
  * Generated server-side from fixed shapes, so the strip is identical on every
  * build and costs no image bytes. The drawings are decorative; the captions
@@ -20,8 +20,9 @@ const FRAMES = [
   { code: '05', label: 'TOLL GATE', year: '2021' },
   { code: '06', label: 'PALM', year: '2022' },
   { code: '07', label: 'FACTORY', year: '2024' },
-  { code: '08', label: 'BYKAMI', year: '2025' },
-  { code: '09', label: 'FMCG', year: '2026' },
+  { code: '08', label: 'SSC', year: '2025' },
+  { code: '09', label: 'BYKAMI', year: '2025' },
+  { code: '10', label: 'FMCG', year: '2026' },
 ];
 
 const FW = 132;
@@ -141,6 +142,27 @@ const SHAPES: Shape[] = [
       M.12 .18 h.07 v.38 h-.07 Z
     `,
     mark: [0.155, 0.18],
+  },
+  {
+    // SSC: a wide low block, two rows of identical windows under one roof line
+    d: `
+      M.05 .415 h.90 v.06 h-.90 Z
+      M.09 .475 h.82 v.385 h-.82 Z
+      M.145 .545 h.08 v.055 h-.08 Z
+      M.27 .545 h.08 v.055 h-.08 Z
+      M.395 .545 h.08 v.055 h-.08 Z
+      M.52 .545 h.08 v.055 h-.08 Z
+      M.645 .545 h.08 v.055 h-.08 Z
+      M.77 .545 h.08 v.055 h-.08 Z
+      M.145 .655 h.08 v.055 h-.08 Z
+      M.27 .655 h.08 v.055 h-.08 Z
+      M.395 .655 h.08 v.055 h-.08 Z
+      M.52 .655 h.08 v.055 h-.08 Z
+      M.645 .655 h.08 v.055 h-.08 Z
+      M.77 .655 h.08 v.055 h-.08 Z
+    `,
+    mark: [0.50, 0.445],
+    fillRule: 'evenodd',
   },
   {
     // BYKAMI: booth, sign, curtain folds, lens

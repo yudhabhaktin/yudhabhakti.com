@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import ShellLayout from '../layouts/ShellLayout.astro';
 import ContactStrip from '../components/ContactStrip.astro';
+import Bookshelf from '../components/Bookshelf.astro';
 import DotGlobe from '../components/DotGlobe.astro';
 import { SITE } from '../consts';
 
@@ -72,6 +73,7 @@ const rail = [
   { id: 'numbers', label: 'Numbers' },
   { id: 'elsewhere', label: 'Elsewhere' },
   { id: 'activity', label: 'Activity' },
+  { id: 'reading', label: 'Reading' },
 ];
 ---
 
@@ -302,6 +304,16 @@ const rail = [
         </p>
         <p class="s-activity__note" data-activity-note hidden></p>
       </div>
+    </section>
+
+    <section class="s-section s-books" id="reading">
+      <div class="s-head">
+        <span class="s-head__num">08</span>
+        <h2 class="s-head__label">Reading</h2>
+        <span class="s-head__meta">Ten books</span>
+      </div>
+
+      <Bookshelf />
     </section>
 
     <footer class="s-colophon" id="colophon">
