@@ -20,72 +20,61 @@ import { SITE, SOCIAL } from '../consts';
   <section>
     <div class="prose">
       <p>
-        I&rsquo;m Yudha Bhakti Nugraha &mdash; most people just call me Yudha &mdash; an
-        engineer in Jakarta. I build and lead teams that deliver
-        enterprise platforms &mdash; the systems finance, operations, and compliance
-        functions actually run on &mdash; and I came to that from an unusual direction.
-      </p>
-
-      <p>
-        My degree at Universitas Gadjah Mada was Computer Science <em>and</em> Electronics.
-        That joint background is why hardware and edge computing keep reappearing in my
-        work: a university nanosatellite, a radiation portal monitor for the national
-        nuclear energy agency, a humanoid robot that placed third nationally, and later
-        vehicle classification models running on Jetson devices at toll gates.
-      </p>
-
-      <p>
-        Since then the work has moved up the stack &mdash; industrial IoT at a Telkom
-        venture, then toll infrastructure, then agribusiness, where I led a product team
-        across enterprise integration, platform engineering, and applied AI. The
+        I am Yudha Bhakti Nugraha &mdash; most people just call me Yudha &mdash; an engineer
+        in Jakarta, working as an IT Application Specialist at Godrej Consumer Products. I
+        started in embedded systems, and it still shapes how I build. I wrote flight software
+        for a university nanosatellite, where there is no patch window: whatever is in the
+        flash is what runs. Later I worked on vehicle classification models running on Jetson
+        devices at toll gates, which taught the same lesson with cars queued behind it. The
         technologies changed. The instinct did not: assume the network is bad, assume the
         input is malformed, and find out whether anyone actually uses the thing.
       </p>
 
-      <h2>What I&rsquo;m interested in</h2>
+      <h2>What I am drawn to</h2>
 
       <p>
-        Four areas, roughly. <strong>Cloud architecture</strong> &mdash; designing and migrating
-        systems across AWS, Azure, and GCP, with the infrastructure described in code rather
-        than in a runbook. <strong>Enterprise integration</strong> &mdash; connecting ERP,
-        HRIS, and banking systems through API middleware, and the stakeholder work that makes
-        those programs land. <strong>Applied AI</strong> &mdash; computer vision for
-        industrial inspection, and retrieval systems that answer questions spanning both
-        structured records and unstructured documents. <strong>Platform engineering</strong>
-        &mdash; CI/CD, source control at organisational scale, identity, and observability.
+        <strong>Cloud architecture</strong>, mostly the structural end of it: how accounts and
+        networks are segmented on AWS, and how workloads come off on-premise hardware and into
+        something a security review can survive. I want that infrastructure described in code
+        rather than in a runbook.
       </p>
 
       <p>
-        A little of that is public. An open vehicle object-detection dataset I published was
-        later selected into
-        <a href="https://universe.roboflow.com/roboflow-100/vehicles-q0x2v">RF100</a>, an
-        Intel-sponsored benchmark for how well detection models hold up outside the domain
-        they were trained on.
+        <strong>Applied AI</strong> where the data is messy and the hardware is small. That
+        means retrieval that has to answer from structured records and unstructured documents
+        at once, and computer vision that runs at the edge rather than in a data centre. An
+        open vehicle detection dataset I published was later selected into
+        <a href="https://universe.roboflow.com/roboflow-100/vehicles-q0x2v">RF100</a>, the
+        Roboflow 100 benchmark for how well detection models hold up outside the domain they
+        were trained on.
       </p>
 
       <p>
-        Outside of work I&rsquo;m building <a href="/projects">bykami</a>, a platform for a
-        small multi-vertical business in Banyuwangi. It is the first thing in years where I
-        own every architectural decision, and it has been a useful mirror.
+        The newest area is <strong>agent tooling</strong>. I work daily with Claude Code, Codex and
+        DeepSeek Harness (<code>dsh</code>), and what holds my attention is the harness layer
+        itself &mdash; how tools, permissions, context and model routing are composed, and
+        what changes when the agent, rather than the editor, becomes the unit of work. I have
+        started building the scaffolding as well: three bounded roles, each with the reasoning
+        effort it deserves, guards that fail closed, and a ledger of what every run cost.
+      </p>
+
+      <h2>What I am building</h2>
+
+      <p>
+        Outside work I am building <a href="/projects">bykami</a>, a multi-vertical business
+        in Banyuwangi, East Java: a self-service photo studio, on-location photo and video, and
+        F&amp;B under one brand. The software is a Go monolith on one small box, with a kiosk
+        agent that keeps working when the network does not. It is the first thing in years
+        where I own every architectural decision, and it has been a useful mirror.
       </p>
 
       <p>
-        I also mentor. I spent 170 hours on Samsung Innovation Campus working with people
-        entering the field, and I&rsquo;d do it again &mdash; teaching someone to debug their
-        own reasoning is a much better use of an afternoon than debugging it for them.
-      </p>
-
-      <h2>Working with me</h2>
-
-      <p>
-        I value disciplined execution, clear writing, and technology that removes work rather
-        than adding it. I&rsquo;d rather ship the boring version and learn from it than
-        design the interesting one in a document.
-      </p>
-
-      <p>
-        Reach me at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. I read everything, and
-        I reply to most things.
+        I also build small things for myself: a seven-session strength programme for marathon
+        runners, and a daily answer to how much I can eat given what I burned and how recovered
+        I am. And I write. The <a href="/writing">essays</a> here are about systems, decisions
+        and mistakes &mdash; a <a href="/writing/rag-pipeline">walkthrough of a RAG pipeline</a>,
+        a series on building bykami. The discipline underneath all of it is shipping the small
+        version that people actually use, rather than the interesting one in a document.
       </p>
     </div>
 
