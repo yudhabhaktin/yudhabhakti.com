@@ -7,9 +7,12 @@ const projects = [
     name: 'bykami',
     year: '2025 — present',
     now: true,
-    blurb:
-      'A multi-vertical local platform for a business in Banyuwangi, East Java — self-service photo studio, on-location photo and video, and F&B under one brand, with shared identity, loyalty, and booking. A Go monolith on a single box, plus a kiosk agent that keeps working when the network does not.',
-    tags: ['Go', 'SQLite', 'TypeScript', 'Terraform', 'Ansible', 'Cloudflare Tunnel'],
+    blurb: [
+      'A self-service photo studio, on-location photo and video, and F&B in Banyuwangi, East Java, under one brand. The booth takes the payment, runs the session, fires the camera, prints the sheet and hands the photographs back over a QR code — with a customer standing in front of it.',
+      'Behind it are two Go binaries and four static sites. One binary lives on a 2 GiB VPS; the other on a Windows PC in the shop, next to the camera and the printer. The split follows where things fail: the machine in the room owns the session and keeps working when the network does not.',
+      'What was hard was not the code. The software is only part of whether a session works — the rest is paper in the printer, staff who can explain the rules, and decisions nobody else is going to make.',
+    ],
+    tags: ['Go', 'SQLite', 'React', 'Astro', 'Terraform', 'Ansible', 'Cloudflare'],
     links: [
       { href: 'https://github.com/yudhabhaktin/bykami', label: 'Source' },
       { href: '/writing/building-bykami', label: 'Write-up' },
@@ -17,10 +20,26 @@ const projects = [
     ],
   },
   {
+    name: 'pi-harness',
+    year: '2026',
+    blurb:
+      'Runs the pi coding agent against any target tree as three bounded roles — plan, build and review — on deepseek-v4.1-flash. Each role gets the reasoning effort it deserves and a token slice of the machine’s own configuration rather than the whole of it. The guards fail closed, and a ledger records what every run actually cost. A personal project, written from scratch.',
+    tags: ['Coding agents', 'pi', 'DeepSeek'],
+    links: [],
+  },
+  {
+    name: 'opencode-harness',
+    year: '2026',
+    blurb:
+      'My global OpenCode setup, under version control. The guardrails, the role agents and the working habits can be reviewed, diffed and reverted, instead of living in three files edited in place.',
+    tags: ['Coding agents', 'OpenCode'],
+    links: [],
+  },
+  {
     name: 'Samsung Innovation Campus — Mentor',
     year: '2023',
     blurb:
-      'Mentored on Batch 4 of Samsung Innovation Campus, run by Skilvul with Samsung Electronics Indonesia — 170 teaching hours across the program, working with students entering software engineering.',
+      'Mentored Batch 4 of Samsung Innovation Campus, run by Skilvul with Samsung Electronics Indonesia: 170 teaching hours with students on their way into software engineering.',
     tags: ['Mentoring', 'Curriculum', 'Community'],
     links: [],
   },
@@ -30,7 +49,7 @@ const projects = [
     name: 'RF100 — vehicles dataset',
     year: '2023',
     blurb:
-      'An open vehicle object-detection dataset, selected into RF100 (Roboflow 100) — an Intel-sponsored benchmark built to measure how well detection models generalise beyond the domains they were trained on. Published CC BY 4.0.',
+      'An open vehicle detection dataset, later selected into RF100 — the Roboflow 100 benchmark, sponsored by Intel, for how well detection models hold up outside the domains they were trained on. It is published CC BY 4.0.',
     tags: ['Computer vision', 'Object detection', 'Open data'],
     links: [
       { href: 'https://universe.roboflow.com/roboflow-100/vehicles-q0x2v', label: 'Dataset' },
@@ -40,7 +59,7 @@ const projects = [
     name: 'UGMSat-1 Nanosatellite',
     year: '2017 — 2018',
     blurb:
-      'Flight software and payload electronics for a university research nanosatellite. My first encounter with software that has no patch window, which turned out to shape everything after it.',
+      'Flight software and payload electronics for a university research nanosatellite. It was the first software I wrote with no patch window — whatever is in the flash is what runs — and it shaped everything after it.',
     tags: ['Embedded', 'C', 'Flight software'],
     links: [
       { href: '/writing/from-nanosatellites-to-palm-oil-estates', label: 'Write-up' },
@@ -50,7 +69,7 @@ const projects = [
     name: 'Radiation Portal Monitor "Merah Putih"',
     year: '2018',
     blurb:
-      'Embedded detection system built during an internship at BATAN, Indonesia\'s National Nuclear Energy Agency.',
+      'The embedded side of a radiation portal monitor, built during an internship at BATAN, Indonesia’s National Nuclear Energy Agency. A portal monitor is the thing a vehicle drives through that decides whether it is carrying something it should not be.',
     tags: ['Embedded', 'Instrumentation'],
     links: [
       {
@@ -63,7 +82,7 @@ const projects = [
     name: 'Kontes Robot Indonesia — Humanoid Robot Dance',
     year: '2017',
     blurb:
-      '3rd place and Best Design (team) in the dance division at Kontes Robot Indonesia 2017, with a robot called Al-Fan — part of the year Gadjah Mada Robotic Team took the national overall title. A robot that falls over mid-routine gives you very direct feedback.',
+      'Third place and, as a team, Best Design in the dance division at Kontes Robot Indonesia 2017, with a robot called Al-Fan — the year Gadjah Mada Robotic Team took the national overall title. A robot that falls over mid-routine gives very direct feedback.',
     tags: ['Robotics', 'Controls'],
     links: [],
   },
@@ -89,7 +108,7 @@ const smaller = [
 
 <BaseLayout
   title="Projects"
-  description="Things I have built — a local business platform in East Java, an open vehicle detection dataset in the RF100 benchmark, a university nanosatellite, a radiation portal monitor, and a dancing robot."
+  description="Things I have built — a photo studio business in East Java, two harnesses for coding agents, an open vehicle detection dataset in the RF100 benchmark, a university nanosatellite, a radiation portal monitor, and a dancing robot."
   works
   breadcrumbs={[{ name: 'Home', item: SITE.url }, { name: 'Projects' }]}
 >
@@ -110,7 +129,7 @@ const smaller = [
             <div class="track__meta"><span>{p.year}</span></div>
             <h2 class="track__role">{p.name}</h2>
             <div class="track__body">
-              <p>{p.blurb}</p>
+              <div class="flow">{[p.blurb].flat().map((t) => <p>{t}</p>)}</div>
               {p.tags.length > 0 && (
                 <ul class="tags">
                   {p.tags.map((t) => <li class="tag">{t}</li>)}

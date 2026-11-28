@@ -20,37 +20,37 @@ const projects = [
   {
     year: '2025—',
     name: 'bykami',
-    desc: 'A local platform in Banyuwangi — self-service photo studio, on-location work and F&B under one brand. Go monolith on one box, with a kiosk agent that keeps working when the network does not.',
+    desc: 'A photo studio, on-location work and F&B in Banyuwangi — a booth that takes the payment and hands the photographs back over a QR code.',
+    href: '/projects',
+  },
+  {
+    year: '2026',
+    name: 'pi-harness',
+    desc: 'A coding agent run as three bounded roles — plan, build, review — with guards that fail closed and a ledger of what each run cost.',
+    href: '/projects',
+  },
+  {
+    year: '2026',
+    name: 'opencode-harness',
+    desc: 'My OpenCode guardrails, role agents and habits, kept where they can be reviewed, diffed and reverted.',
     href: '/projects',
   },
   {
     year: '2023',
     name: 'RF100 — vehicles dataset',
-    desc: 'An open vehicle detection dataset, selected into the Roboflow 100 benchmark. Published CC BY 4.0.',
+    desc: 'An open vehicle detection dataset, selected into the Roboflow 100 benchmark.',
     href: '/projects',
   },
   {
     year: '2018',
     name: 'Radiation portal monitor',
-    desc: 'Embedded detection system for BATAN, the national nuclear energy agency. The Merah Putih system.',
+    desc: 'Embedded detection for BATAN, the national nuclear energy agency — the Merah Putih system.',
     href: '/projects',
   },
   {
     year: '2017',
     name: 'UGMSat-1 nanosatellite',
-    desc: 'Flight software and payload electronics for a university research satellite. Software with no patch window.',
-    href: '/projects',
-  },
-  {
-    year: '2017',
-    name: 'Humanoid robot dance',
-    desc: 'Third place and best design at Kontes Robot Indonesia, with a robot that falls over mid-routine.',
-    href: '/projects',
-  },
-  {
-    year: '2015',
-    name: 'KOMURINDO antenna tracker',
-    desc: 'First place, rocket payload division — a Yagi on a pan-tilt rig pointing itself at a ballistic payload.',
+    desc: 'Flight software for a university satellite, where whatever is in the flash is what runs.',
     href: '/projects',
   },
 ];
@@ -103,13 +103,14 @@ const rail = [
       <h1 class="s-name">Yudha Bhakti <em>Nugraha</em></h1>
 
       <p class="s-role">
-        I build systems that reach into the physical world — and the cloud platforms behind them.
+        I build the harness around coding agents — what they may touch, how hard they think,
+        what they hand back, and what each run cost.
       </p>
 
       <p class="s-lede">
-        Satellites, toll gates, factory floors. I started in embedded systems, where a fix
-        has to survive a reboot and nobody is coming to patch it &mdash; and that is still how
-        I judge software.
+        The model is the least interesting part of an agent. What makes it useful is the layer
+        that bounds it &mdash; and I learned to build bounds on hardware, where a failure is
+        physical and nobody is coming to patch it.
       </p>
     </section>
 
@@ -128,18 +129,20 @@ const rail = [
 
       <div class="s-prose">
         <p>
-          I am an IT Application Specialist at <strong>Godrej Consumer Products</strong> in
-          Jakarta.
+          By day I am an IT Application Specialist at <strong>Godrej Consumer Products</strong> in
+          Jakarta, working on an internal platform: an app template, a design system, and an
+          agent kit that other applications are built from.
         </p>
         <p>
-          What I keep thinking about is the <strong>harness layer</strong> around coding agents —
-          how tools, permissions, context and model routing are composed, and what changes when
-          the agent rather than the editor becomes the unit of work.
+          In the open I am building the <strong>harness layer</strong> for myself. One harness
+          runs a coding agent as three bounded roles &mdash; plan, build, review &mdash; and
+          keeps a ledger of what every run cost. The other keeps my agent setup in version
+          control, so a changed guardrail is a diff I can review and revert.
         </p>
         <p>
-          Outside work I am building <a href="/projects">bykami</a>: a multi-vertical business in
-          Banyuwangi, and a Go monolith on one small box behind it. It is the first thing in years
-          where I own every architectural decision.
+          The counterweight is <a href="/projects">bykami</a>, a photo studio and F&amp;B business
+          in Banyuwangi. Nothing there is abstract. A customer is standing at the booth having
+          paid, and every decision behind it, the unglamorous ones included, is mine.
         </p>
       </div>
     </section>
@@ -148,7 +151,7 @@ const rail = [
       <div class="s-head">
         <span class="s-head__num">02</span>
         <h2 class="s-head__label">Selected work</h2>
-        <span class="s-head__meta">{projects.length} of 7</span>
+        <span class="s-head__meta">{projects.length} of 9</span>
       </div>
 
       <ul class="s-rows">
