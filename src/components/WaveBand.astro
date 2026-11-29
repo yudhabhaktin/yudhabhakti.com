@@ -1,0 +1,57 @@
+---
+/**
+ * The top band: three halftone wave layers in amber, drifting at different
+ * speeds. Each path is two full periods wide so a −1200px translate loops
+ * seamlessly, and each is generated from an integer-period sine so the wave
+ * never jumps at the seam.
+ *
+ * Decorative, and motion-only: with reduced motion it is a still halftone.
+ */
+
+const W = 1200;
+const H = 190;
+
+type Layer = { k: number; amp: number; base: number; opacity: number; stroke?: boolean };
+
+const LAYERS: Layer[] = [
+  { k: 2, amp: 26, base: 96, opacity: 0.22 },
+  { k: 3, amp: 18, base: 112, opacity: 0.4 },
+  { k: 5, amp: 11, base: 126, opacity: 0.85, stroke: true },
+];
+
+function wave({ k, amp, base }: Layer, phase: number) {
+  const pts: string[] = [];
+  for (let x = 0; x <= W * 2; x += 8) {
+    const y = base + Math.sin((x / W) * Math.PI * 2 * k + phase) * amp;
+    pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+  }
+  return `M0,${H} L${pts.join(' L')} L${W * 2},${H} Z`;
+}
+
+function line(d: string) {
+  return d.replace(`M0,${H} L`, 'M').replace(` L${W * 2},${H} Z`, '');
+}
+
+const layers = LAYERS.map((l, i) => ({ ...l, d: wave(l, i * 1.1), i }));
+---
+
+<svg class="s-wave" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="wave-halftone" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" class="s-wave__dot" />
+    </pattern>
+    <linearGradient id="wave-crest" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.35" />
+    </linearGradient>
+  </defs>
+
+  {
+    layers.map((l) => (
+      <g class="s-wave__layer" style={`--speed:${8 + l.i * 3}s;opacity:${l.opacity}`}>
+        <path d={l.d} fill="url(#wave-halftone)" />
+        {l.stroke && <path d={line(l.d)} fill="none" stroke="url(#wave-crest)" stroke-width="1.5" />}
+      </g>
+    ))
+  }
+</svg>

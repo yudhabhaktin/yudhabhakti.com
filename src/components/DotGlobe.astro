@@ -54,6 +54,18 @@ const jy = CY - R * (Math.cos(LAT0) * Math.sin(LAT0) - Math.sin(LAT0) * Math.cos
   aria-hidden="true"
   focusable="false"
 >
+  <defs>
+    <clipPath id="globe-face">
+      <circle cx={CX} cy={CY} r={R} />
+    </clipPath>
+    <linearGradient id="globe-sweep" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--accent)" stop-opacity="0" />
+      <stop offset="38%" stop-color="var(--accent)" stop-opacity="0.3" />
+      <stop offset="62%" stop-color="var(--accent)" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="var(--accent)" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
   <circle cx={CX} cy={CY} r={R + 10} class="s-globe__rim" />
   {
     groups.map((group) => (
@@ -70,6 +82,16 @@ const jy = CY - R * (Math.cos(LAT0) * Math.sin(LAT0) - Math.sin(LAT0) * Math.cos
       </g>
     ))
   }
+  <g clip-path="url(#globe-face)">
+    <rect
+      class="s-globe__sweep"
+      x={CX - R}
+      y={CY - R}
+      width={R * 2}
+      height={R * 2}
+      fill="url(#globe-sweep)"
+    />
+  </g>
   <circle cx={jx} cy={jy} r="9" class="s-globe__pulse" />
   <circle cx={jx} cy={jy} r="2.8" class="s-globe__mark" />
 </svg>

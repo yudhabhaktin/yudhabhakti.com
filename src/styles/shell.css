@@ -1018,6 +1018,46 @@
     }
   }
 
+  /* --- top wave -------------------------------------------------------- */
+
+  .s-wave-wrap {
+    position: relative;
+    overflow: hidden;
+    block-size: clamp(86px, 9vw, 132px);
+    border-block-end: 1px solid color-mix(in oklab, var(--ink) 10%, transparent);
+    background:
+      linear-gradient(to bottom, color-mix(in oklab, var(--accent) 5%, var(--paper)), transparent 70%),
+      var(--paper);
+  }
+
+  .s-wave {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .s-wave__dot {
+    fill: var(--ink);
+    opacity: 0.55;
+  }
+
+  .s-wave__layer {
+    animation: s-wave-drift var(--speed, 10s) linear infinite;
+    will-change: transform;
+  }
+
+  @keyframes s-wave-drift {
+    to {
+      transform: translateX(-1200px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .s-wave__layer {
+      animation: none;
+    }
+  }
+
   /* --- contact strip --------------------------------------------------- */
 
   .s-strip-wrap {
@@ -1202,6 +1242,27 @@
     stroke: var(--accent);
     stroke-width: 1;
     opacity: 0.45;
+  }
+
+  .s-globe__sweep {
+    animation: s-globe-sweep 9s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    will-change: transform;
+  }
+
+  @keyframes s-globe-sweep {
+    0% {
+      transform: translateY(-190px);
+    }
+    100% {
+      transform: translateY(190px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .s-globe__sweep {
+      animation: none;
+      opacity: 0;
+    }
   }
 
   /* --- colophon -------------------------------------------------------- */
