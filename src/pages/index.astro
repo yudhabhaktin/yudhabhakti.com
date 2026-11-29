@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import ShellLayout from '../layouts/ShellLayout.astro';
 import ContactStrip from '../components/ContactStrip.astro';
+import WaveBand from '../components/WaveBand.astro';
 import Bookshelf from '../components/Bookshelf.astro';
 import DotGlobe from '../components/DotGlobe.astro';
 import { SITE } from '../consts';
@@ -99,6 +100,10 @@ const rail = [
         </button>
       </nav>
     </header>
+
+    <div class="s-wave-wrap">
+      <WaveBand />
+    </div>
 
     <section class="s-hero">
       <p class="s-kicker">
